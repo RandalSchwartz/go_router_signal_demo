@@ -7,7 +7,7 @@ This document outlines the incremental steps to build a Flutter application demo
 - [x] **Step 1: Project Setup & Dependencies**
 - [x] **Step 2: Authentication Service (Core Logic)**
 - [x] **Step 3: Basic UI Screens (Placeholders)**
-- [ ] **Step 4: Router Configuration**
+- [x] **Step 4: Router Configuration**
 - [ ] **Step 5: Integrate Auth Service with Router**
 - [ ] **Step 6: Implement UI and User Flow**
 - [ ] **Step 7: Final Polish & Cleanup**
