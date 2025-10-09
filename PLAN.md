@@ -5,7 +5,7 @@ This document outlines the incremental steps to build a Flutter application demo
 ## Progress Checklist
 
 - [x] **Step 1: Project Setup & Dependencies**
-- [ ] **Step 2: Authentication Service (Core Logic)**
+- [x] **Step 2: Authentication Service (Core Logic)**
 - [ ] **Step 3: Basic UI Screens (Placeholders)**
 - [ ] **Step 4: Router Configuration**
 - [ ] **Step 5: Integrate Auth Service with Router**
@@ -34,14 +34,13 @@ This document outlines the incremental steps to build a Flutter application demo
   1. Create a new file: `lib/src/auth_service.dart`.
   2. Inside `AuthService`, create a `Signal<bool>` named `isLoggedIn` to hold the auth state.
   3. Implement an `init()` method to load the persisted login state from `shared_preferences`.
-  4. Implement a `login()` method that sets `isLoggedIn` to `true`, saves the state, and starts a 5-minute timeout `Timer`.
-  5. Implement a `logout()` method that sets `isLoggedIn` to `false`, saves the state, and cancels the timer.
+  4. Implement a `login()` method that sets `isLoggedIn` to `true` and saves the state.
+  5. Implement a `logout()` method that sets `isLoggedIn` to `false` and saves the state.
 
 - **Test:** We can create a unit test for `AuthService` to verify:
   - The `isLoggedIn` signal defaults to `false`.
   - Calling `login()` sets the signal to `true`.
   - Calling `logout()` sets the signal to `false`.
-  - The 5-minute timer correctly calls `logout()` after the duration.
   - The state is correctly persisted to and loaded from a mock `SharedPreferences` instance.
 
 ---
@@ -95,6 +94,7 @@ This document outlines the incremental steps to build a Flutter application demo
   1. In `LoginScreen`, add a button that, when pressed, calls `authService.login()`.
   2. In `HomeScreen`, add a button that navigates to the preferences page using `context.go('/preferences')`.
   3. In both `HomeScreen` and `PreferencesScreen`, add a `Logout` `IconButton` to the `AppBar` that calls `authService.logout()`.
+  4. In `AuthService`, add a 5-minute timeout `Timer` to the `login()` method that calls `logout()`.
 
 - **Test:** The full user flow can be manually tested:
   - Start the app, see the login screen.
