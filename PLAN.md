@@ -4,7 +4,7 @@ This document outlines the incremental steps to build a Flutter application demo
 
 ## Progress Checklist
 
-- [ ] **Step 1: Project Setup & Dependencies**
+- [x] **Step 1: Project Setup & Dependencies**
 - [ ] **Step 2: Authentication Service (Core Logic)**
 - [ ] **Step 3: Basic UI Screens (Placeholders)**
 - [ ] **Step 4: Router Configuration**
