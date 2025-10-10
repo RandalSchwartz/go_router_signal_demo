@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router_signal/main.dart';
+import 'package:go_router_signal/src/auth_service.dart';
 import 'package:go_router_signal/src/router.dart';
 
 void main() {
   setUp(() {
-    authService.isLoggedIn.value = true;
+    authServiceSignal.value = AuthService();
+    authServiceSignal.value.isLoggedIn.value = true;
   });
 
   testWidgets('HomeScreen has a title, a button, and a logout icon', (
@@ -33,6 +35,6 @@ void main() {
   //   await tester.pumpAndSettle();
   //   await tester.tap(find.byIcon(Icons.logout));
   //   await tester.pumpAndSettle();
-  //   expect(authService.isLoggedIn.value, isFalse);
+  //   expect(authServiceSignal.value.isLoggedIn.value, isFalse);
   // });
 }

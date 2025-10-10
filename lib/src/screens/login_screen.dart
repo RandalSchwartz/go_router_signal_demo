@@ -12,7 +12,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   Future<void> _login(bool success) async {
-    final result = await authService.login(success: success);
+    final result = await authServiceSignal.value.login(success: success);
     if (!result && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(

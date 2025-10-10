@@ -30,7 +30,7 @@ final GoRouter router = GoRouter(
     ),
   ],
   redirect: (BuildContext context, GoRouterState state) {
-    final loggedIn = authService.isLoggedIn.value;
+    final loggedIn = authServiceSignal.value.isLoggedIn.value;
     final loggingIn = state.matchedLocation == '/login';
 
     if (!loggedIn) {

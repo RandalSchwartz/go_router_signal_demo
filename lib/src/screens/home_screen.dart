@@ -15,7 +15,7 @@ class HomeScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
-            onPressed: authService.logout,
+            onPressed: authServiceSignal.value.logout,
           ),
         ],
       ),
