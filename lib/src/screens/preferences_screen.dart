@@ -14,7 +14,7 @@ class PreferencesScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
-            onPressed: authServiceSignal.value.logout,
+            onPressed: authService.logout,
           ),
         ],
       ),

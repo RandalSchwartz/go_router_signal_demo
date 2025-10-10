@@ -16,7 +16,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _login() async {
     final success = _passController.text == 'foo';
-    final result = await authServiceSignal.value.login(success: success);
+    final result = await authService.login(success: success);
     if (!result && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(

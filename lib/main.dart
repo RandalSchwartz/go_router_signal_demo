@@ -4,12 +4,12 @@ import 'package:go_router_signal/src/router.dart';
 import 'package:signals/signals.dart';
 
 /// The authentication service.
-final Signal<AuthService> authServiceSignal = signal(AuthService());
+final authService = AuthService();
 
 void main() async {
-  await authServiceSignal.value.init();
+  await authService.init();
   effect(() {
-    authServiceSignal.value.isLoggedIn.value;
+    authService.isLoggedIn.value;
     router.refresh();
   });
   runApp(const MainApp());
