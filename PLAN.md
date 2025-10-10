@@ -10,7 +10,7 @@ This document outlines the incremental steps to build a Flutter application demo
 - [x] **Step 4: Router Configuration**
 - [x] **Step 5: Integrate Auth Service with Router**
 - [x] **Step 6: Implement UI and User Flow**
-- [ ] **Step 7: Final Polish & Cleanup**
+- [x] **Step 7: Add Auto-Logout Timer**
 
 ---
 
