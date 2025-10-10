@@ -1,20 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router_signal/main.dart';
+import 'package:go_router/go_router.dart';
+import 'package:go_router_signal/src/auth_service.dart';
 import 'package:go_router_signal/src/router.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:signals/signals.dart';
 
-void main() {
-  group('Router', () {
-    setUpAll(() {
-      effect(() {
-        authServiceSignal.value.isLoggedIn.value;
-        router.refresh();
-      });
-    });
+class MockAuthService extends Mock implements AuthService {
+  @override
+  final Signal<bool> isLoggedIn = signal(false);
+}
 
+void main() {
+  late MockAuthService mockAuthService;
+  late GoRouter router;
+
+  setUp(() {
+    mockAuthService = MockAuthService();
+    router = createRouter(mockAuthService);
+  });
+
+  group('Router', () {
     testWidgets('redirects to /login when not logged in', (tester) async {
-      authServiceSignal.value.isLoggedIn.value = false;
+      mockAuthService.isLoggedIn.value = false;
       await tester.pumpWidget(MaterialApp.router(routerConfig: router));
       await tester.pumpAndSettle();
       expect(
@@ -24,7 +32,7 @@ void main() {
     });
 
     testWidgets('allows access to / when logged in', (tester) async {
-      authServiceSignal.value.isLoggedIn.value = true;
+      mockAuthService.isLoggedIn.value = true;
       await tester.pumpWidget(MaterialApp.router(routerConfig: router));
       await tester.pumpAndSettle();
       expect(
@@ -36,7 +44,7 @@ void main() {
     testWidgets('redirects to / when logged in and accessing /login', (
       tester,
     ) async {
-      authServiceSignal.value.isLoggedIn.value = true;
+      mockAuthService.isLoggedIn.value = true;
       await tester.pumpWidget(MaterialApp.router(routerConfig: router));
       router.go('/login');
       await tester.pumpAndSettle();
