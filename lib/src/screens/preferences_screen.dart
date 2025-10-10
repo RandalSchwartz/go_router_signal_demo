@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router_signal/main.dart';
 
 /// The preferences screen.
 class PreferencesScreen extends StatelessWidget {
@@ -10,6 +11,12 @@ class PreferencesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Preferences'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: authService.logout,
+          ),
+        ],
       ),
       body: const Center(
         child: Text('Preferences Screen'),

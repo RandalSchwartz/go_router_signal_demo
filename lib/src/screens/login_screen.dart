@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router_signal/main.dart';
 
 /// The login screen.
 class LoginScreen extends StatelessWidget {
@@ -11,8 +12,11 @@ class LoginScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Login'),
       ),
-      body: const Center(
-        child: Text('Login Screen'),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: authService.login,
+          child: const Text('Login'),
+        ),
       ),
     );
   }

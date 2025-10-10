@@ -24,7 +24,10 @@ class _MainAppState extends State<MainApp> {
   @override
   void initState() {
     super.initState();
-    effect(router.refresh);
+    effect(() {
+      authService.isLoggedIn.value;
+      router.refresh();
+    });
   }
 
   @override

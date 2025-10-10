@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:go_router_signal/main.dart';
 
 /// The home screen.
 class HomeScreen extends StatelessWidget {
@@ -10,9 +12,18 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Home'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: authService.logout,
+          ),
+        ],
       ),
-      body: const Center(
-        child: Text('Home Screen'),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () => context.go('/preferences'),
+          child: const Text('Go to Preferences'),
+        ),
       ),
     );
   }
