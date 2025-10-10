@@ -21,7 +21,7 @@ class AuthService {
     }
   }
 
-  /// Logs the user in, starting a 10-second auto-logout timer.
+  /// Logs the user in, starting a 5-minute auto-logout timer.
   Future<bool> login({required bool success}) async {
     if (!success) {
       return false;
@@ -44,6 +44,6 @@ class AuthService {
 
   void _startLogoutTimer() {
     _authTimer?.cancel();
-    _authTimer = Timer(const Duration(seconds: 10), logout);
+    _authTimer = Timer(const Duration(minutes: 5), logout);
   }
 }

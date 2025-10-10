@@ -1,7 +1,3 @@
-
-
-
-
 void main() {
   // testWidgets('Router redirects to /login when not logged in', (tester) async {
   //   authService.isLoggedIn.value = false;

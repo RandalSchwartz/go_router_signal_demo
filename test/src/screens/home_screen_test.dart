@@ -8,8 +8,9 @@ void main() {
     authService.isLoggedIn.value = true;
   });
 
-  testWidgets('HomeScreen has a title, a button, and a logout icon',
-      (tester) async {
+  testWidgets('HomeScreen has a title, a button, and a logout icon', (
+    tester,
+  ) async {
     await tester.pumpWidget(MaterialApp.router(routerConfig: router));
     await tester.pumpAndSettle();
     expect(find.text('Home'), findsOneWidget);
@@ -17,8 +18,9 @@ void main() {
     expect(find.byIcon(Icons.logout), findsOneWidget);
   });
 
-  testWidgets('Go to Preferences button navigates to the preferences screen',
-      (tester) async {
+  testWidgets('Go to Preferences button navigates to the preferences screen', (
+    tester,
+  ) async {
     await tester.pumpWidget(MaterialApp.router(routerConfig: router));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(ElevatedButton));

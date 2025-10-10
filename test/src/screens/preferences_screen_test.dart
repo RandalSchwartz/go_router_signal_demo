@@ -8,8 +8,9 @@ void main() {
     authService.isLoggedIn.value = true;
   });
 
-  testWidgets('PreferencesScreen has a title and a logout icon',
-      (tester) async {
+  testWidgets('PreferencesScreen has a title and a logout icon', (
+    tester,
+  ) async {
     router.go('/preferences');
     await tester.pumpWidget(MaterialApp.router(routerConfig: router));
     await tester.pumpAndSettle();

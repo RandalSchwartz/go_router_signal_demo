@@ -26,8 +26,9 @@ void main() {
   //   expect(authService.isLoggedIn.value, isTrue);
   // });
 
-  testWidgets('Bad Login button calls authService.login(success: false)',
-      (tester) async {
+  testWidgets('Bad Login button calls authService.login(success: false)', (
+    tester,
+  ) async {
     await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
     await tester.tap(find.widgetWithText(ElevatedButton, 'Bad Login'));
     await tester.pump(); // Allow time for the SnackBar to appear.

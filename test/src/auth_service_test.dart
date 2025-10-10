@@ -29,23 +29,27 @@ void main() {
       expect(authService.isLoggedIn.value, isFalse);
     });
 
-    test('login(success: true) sets isLoggedIn to true and persists it',
-        () async {
-      final result = await authService.login(success: true);
-      expect(result, isTrue);
-      expect(authService.isLoggedIn.value, isTrue);
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getBool('isLoggedIn'), isTrue);
-    });
+    test(
+      'login(success: true) sets isLoggedIn to true and persists it',
+      () async {
+        final result = await authService.login(success: true);
+        expect(result, isTrue);
+        expect(authService.isLoggedIn.value, isTrue);
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.getBool('isLoggedIn'), isTrue);
+      },
+    );
 
-    test('login(success: false) returns false and does not change state',
-        () async {
-      final result = await authService.login(success: false);
-      expect(result, isFalse);
-      expect(authService.isLoggedIn.value, isFalse);
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getBool('isLoggedIn'), isNull);
-    });
+    test(
+      'login(success: false) returns false and does not change state',
+      () async {
+        final result = await authService.login(success: false);
+        expect(result, isFalse);
+        expect(authService.isLoggedIn.value, isFalse);
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.getBool('isLoggedIn'), isNull);
+      },
+    );
 
     test('logout() sets isLoggedIn to false and persists it', () async {
       // Start by logging in
@@ -61,13 +65,13 @@ void main() {
 
     // test('auto-logout timer works correctly', () async {
     //   await fakeAsync((async) async {
-    //     await authService.login();
+    //     await authService.login(success: true);
     //     async.flushMicrotasks();
     //     expect(authService.isLoggedIn.value, isTrue);
     //
-    //     // Forward time by 9 seconds
+    //     // Forward time by 4 minutes and 59 seconds
     //     async
-    //       ..elapse(const Duration(seconds: 9))
+    //       ..elapse(const Duration(minutes: 4, seconds: 59))
     //       ..flushMicrotasks();
     //     expect(
     //       authService.isLoggedIn.value,
@@ -89,7 +93,7 @@ void main() {
     //
     // test('manual logout cancels the auto-logout timer', () async {
     //   await fakeAsync((async) async {
-    //     await authService.login();
+    //     await authService.login(success: true);
     //     async.flushMicrotasks();
     //     expect(authService.isLoggedIn.value, isTrue);
     //
@@ -97,9 +101,9 @@ void main() {
     //     async.flushMicrotasks();
     //     expect(authService.isLoggedIn.value, isFalse);
     //
-    //     // Forward time past the 10-second mark
+    //     // Forward time past the 5-minute mark
     //     async
-    //       ..elapse(const Duration(seconds: 11))
+    //       ..elapse(const Duration(minutes: 6))
     //       ..flushMicrotasks();
     //     // If the timer hadn't been cancelled, it would have tried to
     //     // call logout() again, which might cause issues. This test ensures
@@ -115,7 +119,7 @@ void main() {
     //     await authService.init();
     //     async
     //       ..flushMicrotasks()
-    //       ..elapse(const Duration(seconds: 10))
+    //       ..elapse(const Duration(minutes: 5))
     //       ..flushMicrotasks();
     //     expect(
     //       authService.isLoggedIn.value,
