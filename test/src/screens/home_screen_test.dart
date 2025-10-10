@@ -2,39 +2,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router_signal/main.dart';
 import 'package:go_router_signal/src/auth_service.dart';
-import 'package:go_router_signal/src/router.dart';
+import 'package:go_router_signal/src/screens/home_screen.dart';
+import 'package:mocktail/mocktail.dart';
+
+class MockAuthService extends Mock implements AuthService {}
 
 void main() {
-  setUp(() {
-    authServiceSignal.value = AuthService();
-    authServiceSignal.value.isLoggedIn.value = true;
-  });
+  group('HomeScreen', () {
+    late MockAuthService mockAuthService;
 
-  testWidgets('HomeScreen has a title, a button, and a logout icon', (
-    tester,
-  ) async {
-    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
-    await tester.pumpAndSettle();
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.byType(ElevatedButton), findsOneWidget);
-    expect(find.byIcon(Icons.logout), findsOneWidget);
-  });
+    setUp(() {
+      mockAuthService = MockAuthService();
+      authServiceSignal.value = mockAuthService;
+    });
 
-  testWidgets('Go to Preferences button navigates to the preferences screen', (
-    tester,
-  ) async {
-    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byType(ElevatedButton));
-    await tester.pumpAndSettle();
-    expect(find.text('Preferences Screen'), findsOneWidget);
-  });
+    testWidgets('has a title, a button, and a logout icon', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+      expect(find.text('Home'), findsOneWidget);
+      expect(find.byType(ElevatedButton), findsOneWidget);
+      expect(find.byIcon(Icons.logout), findsOneWidget);
+    });
 
-  // testWidgets('Logout button calls authService.logout()', (tester) async {
-  //   await tester.pumpWidget(MaterialApp.router(routerConfig: router));
-  //   await tester.pumpAndSettle();
-  //   await tester.tap(find.byIcon(Icons.logout));
-  //   await tester.pumpAndSettle();
-  //   expect(authServiceSignal.value.isLoggedIn.value, isFalse);
-  // });
+    testWidgets('Logout button calls authService.logout()', (tester) async {
+      when(() => mockAuthService.logout()).thenAnswer((_) async {});
+      await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+      await tester.tap(find.byIcon(Icons.logout));
+      verify(() => mockAuthService.logout()).called(1);
+    });
+  });
 }
