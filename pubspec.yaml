@@ -1,5 +1,5 @@
-name: go_router_and_signals_for_auth
-description: "A demo project showcasing how to use GoRouter and Signals for authentication in Flutter."
+name: go_router_signal
+description: "A new Flutter project."
 publish_to: 'none'
 version: 0.1.0
 

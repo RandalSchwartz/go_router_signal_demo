@@ -11,7 +11,10 @@ void main() {
 
   testWidgets('LoginScreen has correct UI elements', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
-    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Login')), findsOneWidget);
+    expect(
+      find.descendant(of: find.byType(AppBar), matching: find.text('Login')),
+      findsOneWidget,
+    );
     expect(find.byType(TextField), findsNWidgets(2));
     expect(find.widgetWithText(ElevatedButton, 'Login'), findsOneWidget);
   });
