@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router_signal/src/auth_service.dart';
 import 'package:go_router_signal/src/router.dart';
-import 'package:signals/signals.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 /// The authentication service.
 final Signal<AuthService> authServiceSignal = signal(AuthService());
@@ -12,7 +12,12 @@ void main() async {
     authServiceSignal.value.isLoggedIn.value;
     router.refresh();
   });
-  runApp(const MainApp());
+  runApp(
+    SignalProvider(
+      create: () => signal(AuthService()),
+      child: const MainApp(),
+    ),
+  );
 }
 
 /// The main application widget.

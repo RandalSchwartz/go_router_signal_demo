@@ -13,6 +13,7 @@ dependencies:
   provider: ^6.1.5+1
   shared_preferences: ^2.5.3
   signals: ^6.2.0
+  signals_flutter: ^6.2.0
 
 dev_dependencies:
   build_runner: ^2.9.0

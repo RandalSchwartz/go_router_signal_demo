@@ -4,7 +4,7 @@ This plan outlines the steps to refactor the application to use a more robust De
 
 ## Checklist
 
-- [ ] **Step 1:** Introduce `Provider` and Update Tests
+- [x] **Step 1:** Introduce `Provider` and Update Tests
 - [ ] **Step 2:** Refactor the Router
 - [ ] **Step 3:** Refactor Screens and Their Tests
   - [ ] Refactor `HomeScreen`
