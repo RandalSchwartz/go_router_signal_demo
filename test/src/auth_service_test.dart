@@ -29,16 +29,27 @@ void main() {
       expect(authService.isLoggedIn.value, isFalse);
     });
 
-    test('login() sets isLoggedIn to true and persists it', () async {
-      await authService.login();
+    test('login(success: true) sets isLoggedIn to true and persists it',
+        () async {
+      final result = await authService.login(success: true);
+      expect(result, isTrue);
       expect(authService.isLoggedIn.value, isTrue);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getBool('isLoggedIn'), isTrue);
     });
 
+    test('login(success: false) returns false and does not change state',
+        () async {
+      final result = await authService.login(success: false);
+      expect(result, isFalse);
+      expect(authService.isLoggedIn.value, isFalse);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getBool('isLoggedIn'), isNull);
+    });
+
     test('logout() sets isLoggedIn to false and persists it', () async {
       // Start by logging in
-      await authService.login();
+      await authService.login(success: true);
       expect(authService.isLoggedIn.value, isTrue);
 
       // Then log out

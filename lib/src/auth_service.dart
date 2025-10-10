@@ -21,13 +21,17 @@ class AuthService {
     }
   }
 
-  /// Logs the user in, starting a 5-minute auto-logout timer.
-  Future<void> login() async {
+  /// Logs the user in, starting a 10-second auto-logout timer.
+  Future<bool> login({required bool success}) async {
+    if (!success) {
+      return false;
+    }
     _authTimer?.cancel();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_loggedInKey, true);
     isLoggedIn.value = true;
     _startLogoutTimer();
+    return true;
   }
 
   /// Logs the user out and cancels the auto-logout timer.
