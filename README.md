@@ -1,25 +1,20 @@
-# GoRouter and Signals for Auth Demo
+# GoRouter + Signals Authentication Example
 
-This project demonstrates how to use the `go_router` and `signals` packages together to handle authentication state and navigation in a Flutter application.
+This is a sample Flutter application that demonstrates a clean and modern approach to handling authentication-based navigation using the `go_router` and `signals` packages.
 
-## Key Concepts
+## Key Concepts Illustrated
 
-*   **`signals` for State Management:** The authentication state (`isLoggedIn`) is managed by a `Signal`. This provides a reactive and efficient way to update the UI and trigger navigation events.
-*   **`go_router` for Navigation:** The `go_router` package is used to define the application's routes and handle navigation.
-*   **Reactive Redirection:** An `effect` is used to listen for changes in the `isLoggedIn` signal. When the signal changes, `router.refresh()` is called, which re-evaluates the `redirect` logic in the router and navigates the user to the appropriate screen.
-*   **Dependency Injection with Signals:** The `AuthService` is provided to the application using a `Signal`. This allows for easy mocking in tests and a clean separation of concerns.
+*   **Declarative Routing:** `go_router` is used to define all application routes in a centralized and declarative way.
+*   **Authentication State Management:** The `signals` package manages the user's authentication state (`isLoggedIn`).
+*   **Reactive Redirection:** A `SignalProvider` provides the authentication signal to the widget tree. An `effect` in the application's composition root listens for changes in the authentication state and automatically triggers `router.refresh()` to re-evaluate the navigation guards.
+*   **Dependency Injection:** The application is structured to use `SignalProvider` for dependency injection, making the `AuthService` available to the widget tree without using global variables. This makes the widgets decoupled and highly testable.
+*   **Protected Routes:** The `redirect` guard in `go_router` inspects the authentication state to protect routes, redirecting unauthenticated users to the login screen.
 
 ## Project Structure
 
-*   `lib/src/auth_service.dart`: The `AuthService` class, which manages the authentication state.
-*   `lib/src/router.dart`: The `GoRouter` configuration, including the routes and the `redirect` logic.
-*   `lib/main.dart`: The main application entry point, where the `AuthService` is initialized and the `effect` is created.
-*   `lib/src/screens/`: The UI screens for the application.
+*   `lib/main.dart`: The application's entry point, where the `AuthService` and `GoRouter` are instantiated and wired together (the "Composition Root").
+*   `lib/src/auth_service.dart`: A simple class that manages the authentication state using signals and persists it to `SharedPreferences`.
+*   `lib/src/router.dart`: Contains the `GoRouter` configuration, including all route definitions and the authentication redirect logic.
+*   `lib/src/screens/`: Contains the individual screen widgets for the application (Login, Home, Preferences).
 
-## How it Works
-
-1.  The `main` function initializes the `AuthService` and creates an `effect` that listens for changes in the `isLoggedIn` signal.
-2.  When the `isLoggedIn` signal changes, the `effect` calls `router.refresh()`.
-3.  The `router.refresh()` method re-evaluates the `redirect` logic in the `GoRouter` configuration.
-4.  The `redirect` logic checks the value of the `isLoggedIn` signal and returns the appropriate route.
-5.  The `GoRouter` navigates to the new route.
+This project serves as a clear example of how to integrate these two powerful packages to build a robust and scalable navigation and state management system in Flutter.
