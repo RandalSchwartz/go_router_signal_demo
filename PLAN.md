@@ -1,13 +1,13 @@
 # Refactoring Plan: DI and Router Integration
 
-This plan outlines the steps to refactor the application to use a more robust Dependency Injection (DI) pattern with `provider` and to improve the integration between `go_router` and `signals`.
+This plan outlines the steps to refactor the application to use `SignalProvider` for Dependency Injection (DI) and to improve the integration between `go_router` and `signals`.
 
 ## Checklist
 
-- [x] **Step 1:** Introduce `Provider` and Update Tests
+- [x] **Step 1:** Introduce `SignalProvider`
 - [x] **Step 2:** Refactor the Router
 - [ ] **Step 3:** Refactor Screens and Their Tests
-  - [ ] Refactor `HomeScreen`
+  - [x] Refactor `HomeScreen`
   - [ ] Refactor `LoginScreen`
   - [ ] Refactor `PreferencesScreen`
 - [ ] **Step 4:** Final Cleanup
@@ -16,29 +16,37 @@ This plan outlines the steps to refactor the application to use a more robust De
 
 ## Detailed Steps
 
-### Step 1: Introduce `Provider` and Update Tests
+### Step 1: Introduce `SignalProvider`
 
-*   **Action:** Wrap the `MainApp` in a `Provider<AuthService>` in `main.dart`. The global `authServiceSignal` will temporarily remain to ensure existing code doesn't break.
-*   **Verification:** Run all existing tests to confirm they still pass.
+*   **Action:** Wrap the `MainApp` in a `SignalProvider` in `main.dart`.
+*   **Verification:** All existing tests passed.
 
 ### Step 2: Refactor the Router
 
-*   **Action:** Create a `createRouter` function that accepts an `AuthService` instance. Modify it to use `authService.isLoggedIn.toValueListenable()` for its refresh mechanism. Remove the global `effect` from `main.dart`.
-*   **Verification:** Update `test/src/router_test.dart` to instantiate the router with a mock `AuthService`. Run these specific tests to confirm that redirection logic still works perfectly.
+*   **Action:** Create a `createRouter` function that accepts an `AuthService` instance and set up a local `effect` in `main.dart` to handle router refreshes.
+*   **Verification:** All tests passed.
 
 ### Step 3: Refactor Screens and Their Tests (One by One)
 
 This will be done incrementally for each screen to ensure stability.
 
+*   **Implementation Notes for Screens:**
+    *   To access the signal, wrap the `Scaffold` (or relevant part of the widget tree) in a `Builder` widget to get a new `BuildContext`.
+    *   Use `final authServiceSignal = SignalProvider.of<Signal<AuthService>>(context)!;` to retrieve the signal.
+    *   Access the service with `authServiceSignal.value`.
+    *   Update the corresponding test file to wrap the widget under test in a `SignalProvider<Signal<AuthService>>` that creates a mock signal.
+
 *   **`HomeScreen`**
-    *   **Action:** Modify `HomeScreen` to get the `AuthService` from `context.read<AuthService>()` instead of the global signal.
-    *   **Verification:** Update `test/src/screens/home_screen_test.dart` to wrap the `HomeScreen` widget in a `Provider` with a mock `AuthService`. Run the test to ensure it passes.
+    *   **Action:** Modify `HomeScreen` to get the `AuthService` signal from context using the pattern above.
+    *   **Verification:** All tests passed.
+
 *   **`LoginScreen`**
-    *   **Action:** Repeat the process for `LoginScreen`.
-    *   **Verification:** Repeat the verification process for `login_screen_test.dart`.
+    *   **Action:** Apply the implementation pattern to `LoginScreen`.
+    *   **Verification:** Update and verify `login_screen_test.dart`.
+
 *   **`PreferencesScreen`**
-    *   **Action:** Repeat the process for `PreferencesScreen`.
-    *   **Verification:** Repeat the verification process for `preferences_screen_test.dart`.
+    *   **Action:** Apply the implementation pattern to `PreferencesScreen`.
+    *   **Verification:** Update and verify `preferences_screen_test.dart`.
 
 ### Step 4: Final Cleanup
 

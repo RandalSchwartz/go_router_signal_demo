@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:go_router_signal/src/auth_service.dart';
 import 'package:go_router_signal/src/router.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:signals/signals.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 class MockAuthService extends Mock implements AuthService {
   @override
@@ -23,7 +23,12 @@ void main() {
   group('Router', () {
     testWidgets('redirects to /login when not logged in', (tester) async {
       mockAuthService.isLoggedIn.value = false;
-      await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+      await tester.pumpWidget(
+        SignalProvider<FlutterSignal<AuthService>>(
+          create: () => signal(mockAuthService),
+          child: MaterialApp.router(routerConfig: router),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(
         find.descendant(of: find.byType(AppBar), matching: find.text('Login')),
@@ -33,7 +38,12 @@ void main() {
 
     testWidgets('allows access to / when logged in', (tester) async {
       mockAuthService.isLoggedIn.value = true;
-      await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+      await tester.pumpWidget(
+        SignalProvider<FlutterSignal<AuthService>>(
+          create: () => signal(mockAuthService),
+          child: MaterialApp.router(routerConfig: router),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(
         find.descendant(of: find.byType(AppBar), matching: find.text('Home')),
@@ -45,7 +55,12 @@ void main() {
       tester,
     ) async {
       mockAuthService.isLoggedIn.value = true;
-      await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+      await tester.pumpWidget(
+        SignalProvider<FlutterSignal<AuthService>>(
+          create: () => signal(mockAuthService),
+          child: MaterialApp.router(routerConfig: router),
+        ),
+      );
       router.go('/login');
       await tester.pumpAndSettle();
       expect(
