@@ -1,23 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router_signal/main.dart';
 import 'package:go_router_signal/src/auth_service.dart';
 import 'package:go_router_signal/src/screens/login_screen.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 class MockAuthService extends Mock implements AuthService {}
 
 void main() {
+  late MockAuthService mockAuthService;
+
+  setUp(() {
+    mockAuthService = MockAuthService();
+  });
+
+  Widget buildApp() {
+    return SignalProvider<FlutterSignal<AuthService>>(
+      create: () => signal<AuthService>(mockAuthService),
+      child: const MaterialApp(home: LoginScreen()),
+    );
+  }
+
   group('LoginScreen', () {
-    late MockAuthService mockAuthService;
-
-    setUp(() {
-      mockAuthService = MockAuthService();
-      authServiceSignal.value = mockAuthService;
-    });
-
     testWidgets('has correct UI elements', (tester) async {
-      await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+      await tester.pumpWidget(buildApp());
       expect(
         find.descendant(of: find.byType(AppBar), matching: find.text('Login')),
         findsOneWidget,
@@ -32,7 +38,7 @@ void main() {
       when(
         () => mockAuthService.login(success: true),
       ).thenAnswer((_) async => true);
-      await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+      await tester.pumpWidget(buildApp());
 
       await tester.enterText(find.byType(TextField).at(0), 'testuser');
       await tester.enterText(find.byType(TextField).at(1), 'foo');
@@ -47,7 +53,7 @@ void main() {
       when(
         () => mockAuthService.login(success: false),
       ).thenAnswer((_) async => false);
-      await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+      await tester.pumpWidget(buildApp());
 
       await tester.enterText(find.byType(TextField).at(0), 'testuser');
       await tester.enterText(find.byType(TextField).at(1), 'wrong');

@@ -8,7 +8,7 @@ This plan outlines the steps to refactor the application to use `SignalProvider`
 - [x] **Step 2:** Refactor the Router
 - [ ] **Step 3:** Refactor Screens and Their Tests
   - [x] Refactor `HomeScreen`
-  - [ ] Refactor `LoginScreen`
+  - [x] Refactor `LoginScreen`
   - [ ] Refactor `PreferencesScreen`
 - [ ] **Step 4:** Final Cleanup
 

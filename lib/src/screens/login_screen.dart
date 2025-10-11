@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:go_router_signal/main.dart';
+import 'package:go_router_signal/src/auth_service.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 /// The login screen.
 class LoginScreen extends StatefulWidget {
@@ -16,7 +17,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _login() async {
     final success = _passController.text == 'foo';
-    final result = await authServiceSignal.value.login(success: success);
+    final authService =
+        SignalProvider.of<FlutterSignal<AuthService>>(context)!.value;
+    final result = await authService.login(success: success);
     if (!result && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
