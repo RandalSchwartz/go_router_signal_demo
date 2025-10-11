@@ -1,17 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router_signal/main.dart';
 import 'package:go_router_signal/src/auth_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('AuthService', () {
+    late AuthService authService;
+
     setUp(() {
       SharedPreferences.setMockInitialValues({});
-      authServiceSignal.value = AuthService();
+      authService = AuthService();
     });
 
     test('initializes with loggedOut state', () {
-      expect(authServiceSignal.value.isLoggedIn.value, isFalse);
+      expect(authService.isLoggedIn.value, isFalse);
     });
 
     test('init() loads logged in state from prefs', () async {
@@ -31,9 +32,9 @@ void main() {
     test(
       'login(success: true) sets isLoggedIn to true and persists it',
       () async {
-        final result = await authServiceSignal.value.login(success: true);
+        final result = await authService.login(success: true);
         expect(result, isTrue);
-        expect(authServiceSignal.value.isLoggedIn.value, isTrue);
+        expect(authService.isLoggedIn.value, isTrue);
         final prefs = await SharedPreferences.getInstance();
         expect(prefs.getBool('isLoggedIn'), isTrue);
       },
@@ -42,9 +43,9 @@ void main() {
     test(
       'login(success: false) returns false and does not change state',
       () async {
-        final result = await authServiceSignal.value.login(success: false);
+        final result = await authService.login(success: false);
         expect(result, isFalse);
-        expect(authServiceSignal.value.isLoggedIn.value, isFalse);
+        expect(authService.isLoggedIn.value, isFalse);
         final prefs = await SharedPreferences.getInstance();
         expect(prefs.getBool('isLoggedIn'), isNull);
       },
@@ -52,12 +53,12 @@ void main() {
 
     test('logout() sets isLoggedIn to false and persists it', () async {
       // Start by logging in
-      await authServiceSignal.value.login(success: true);
-      expect(authServiceSignal.value.isLoggedIn.value, isTrue);
+      await authService.login(success: true);
+      expect(authService.isLoggedIn.value, isTrue);
 
       // Then log out
-      await authServiceSignal.value.logout();
-      expect(authServiceSignal.value.isLoggedIn.value, isFalse);
+      await authService.logout();
+      expect(authService.isLoggedIn.value, isFalse);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getBool('isLoggedIn'), isFalse);
     });

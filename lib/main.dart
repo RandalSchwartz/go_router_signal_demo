@@ -4,12 +4,8 @@ import 'package:go_router_signal/src/auth_service.dart';
 import 'package:go_router_signal/src/router.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
-/// The authentication service.
-// ignore: specify_nonobvious_property_types
-final authServiceSignal = signal(AuthService());
-
 void main() async {
-  final authService = authServiceSignal.value;
+  final authService = AuthService();
   await authService.init();
 
   final router = createRouter(authService);
@@ -21,7 +17,7 @@ void main() async {
 
   runApp(
     SignalProvider(
-      create: () => authServiceSignal,
+      create: () => signal(authService),
       child: MainApp(router: router),
     ),
   );
