@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:go_router_signal/main.dart';
+import 'package:go_router_signal/src/auth_service.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 /// The preferences screen.
 class PreferencesScreen extends StatelessWidget {
@@ -8,19 +9,23 @@ class PreferencesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Preferences'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: authServiceSignal.value.logout,
-          ),
-        ],
-      ),
-      body: const Center(
-        child: Text('Preferences Screen'),
-      ),
-    );
+    return Builder(builder: (context) {
+      final authService =
+          SignalProvider.of<FlutterSignal<AuthService>>(context)!.value;
+      return Scaffold(
+        appBar: AppBar(
+          title: const Text('Preferences'),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.logout),
+              onPressed: authService.logout,
+            ),
+          ],
+        ),
+        body: const Center(
+          child: Text('Preferences Screen'),
+        ),
+      );
+    });
   }
 }
