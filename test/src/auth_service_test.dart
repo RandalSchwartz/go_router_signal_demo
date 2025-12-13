@@ -63,70 +63,59 @@ void main() {
       expect(prefs.getBool('isLoggedIn'), isFalse);
     });
 
-    // test('auto-logout timer works correctly', () async {
-    //   await fakeAsync((async) async {
-    //     await authService.login(success: true);
-    //     async.flushMicrotasks();
-    //     expect(authService.isLoggedIn.value, isTrue);
-    //
-    //     // Forward time by 4 minutes and 59 seconds
-    //     async
-    //       ..elapse(const Duration(minutes: 4, seconds: 59))
-    //       ..flushMicrotasks();
-    //     expect(
-    //       authService.isLoggedIn.value,
-    //       isTrue,
-    //       reason: 'Should still be logged in',
-    //     );
-    //
-    //     // Forward time by 1 more second to trigger the timer
-    //     async
-    //       ..elapse(const Duration(seconds: 1))
-    //       ..flushMicrotasks();
-    //     expect(
-    //       authService.isLoggedIn.value,
-    //       isFalse,
-    //       reason: 'Should have been logged out',
-    //     );
-    //   });
-    // });
-    //
-    // test('manual logout cancels the auto-logout timer', () async {
-    //   await fakeAsync((async) async {
-    //     await authService.login(success: true);
-    //     async.flushMicrotasks();
-    //     expect(authService.isLoggedIn.value, isTrue);
-    //
-    //     await authService.logout();
-    //     async.flushMicrotasks();
-    //     expect(authService.isLoggedIn.value, isFalse);
-    //
-    //     // Forward time past the 5-minute mark
-    //     async
-    //       ..elapse(const Duration(minutes: 6))
-    //       ..flushMicrotasks();
-    //     // If the timer hadn't been cancelled, it would have tried to
-    //     // call logout() again, which might cause issues. This test ensures
-    //     // that doesn't happen by verifying the state remains logged out.
-    //     expect(authService.isLoggedIn.value, isFalse);
-    //   });
-    // });
-    //
-    // test('init() starts the timer if user was already logged in', () async {
-    //   await fakeAsync((async) async {
-    //     SharedPreferences.setMockInitialValues({'isLoggedIn': true});
-    //     final authService = AuthService();
-    //     await authService.init();
-    //     async
-    //       ..flushMicrotasks()
-    //       ..elapse(const Duration(minutes: 5))
-    //       ..flushMicrotasks();
-    //     expect(
-    //       authService.isLoggedIn.value,
-    //       isFalse,
-    //       reason: 'Should have been logged out after init',
-    //     );
-    //   });
-    // });
+    testWidgets('auto-logout timer works correctly', (tester) async {
+      await authService.login(success: true);
+      await tester.pump();
+      expect(authService.isLoggedIn.value, isTrue);
+
+      // Forward time by 4 minutes and 59 seconds
+      await tester.pump(const Duration(minutes: 4, seconds: 59));
+      expect(
+        authService.isLoggedIn.value,
+        isTrue,
+        reason: 'Should still be logged in',
+      );
+
+      // Forward time by 1 more second to trigger the timer
+      await tester.pump(const Duration(seconds: 1));
+      expect(
+        authService.isLoggedIn.value,
+        isFalse,
+        reason: 'Should have been logged out',
+      );
+    });
+
+    testWidgets('manual logout cancels the auto-logout timer', (tester) async {
+      await authService.login(success: true);
+      await tester.pump();
+      expect(authService.isLoggedIn.value, isTrue);
+
+      await authService.logout();
+      await tester.pump();
+      expect(authService.isLoggedIn.value, isFalse);
+
+      // Forward time past the 5-minute mark
+      await tester.pump(const Duration(minutes: 6));
+      // If the timer hadn't been cancelled, it would have tried to
+      // call logout() again, which might cause issues. This test ensures
+      // that doesn't happen by verifying the state remains logged out.
+      expect(authService.isLoggedIn.value, isFalse);
+    });
+
+    testWidgets('init() starts the timer if user was already logged in', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'isLoggedIn': true});
+      final authService = AuthService();
+      await authService.init();
+      await tester.pump();
+
+      await tester.pump(const Duration(minutes: 5));
+      expect(
+        authService.isLoggedIn.value,
+        isFalse,
+        reason: 'Should have been logged out after init',
+      );
+    });
   });
 }
