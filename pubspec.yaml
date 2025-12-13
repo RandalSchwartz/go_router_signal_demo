@@ -1,7 +1,7 @@
 name: go_router_signal
 description: "A sample Flutter application demonstrating how to use go_router and the signals package together for authentication and navigation management."
 publish_to: 'none'
-version: 1.0.0
+version: 1.0.1
 
 environment:
   sdk: ^3.9.2
